@@ -37,7 +37,12 @@
 
 /* Global nul-content Null pool.  Enlarge as necessary. */
 
+#if defined(__CHERI_PURE_CAPABILITY__)
+/* AAT's kern subtable accelerator is larger with capability pointers. */
+#define HB_NULL_POOL_SIZE 672
+#else
 #define HB_NULL_POOL_SIZE 640
+#endif
 
 template <typename T, typename>
 struct _hb_has_min_size : hb_false_type {};
@@ -103,6 +108,9 @@ using hb_min_size = _hb_min_size<T, void>;
  * Null()
  */
 
+#if defined(__CHERI_PURE_CAPABILITY__)
+alignas(void *)
+#endif
 extern HB_INTERNAL
 uint64_t const _hb_NullPool[(HB_NULL_POOL_SIZE + sizeof (uint64_t) - 1) / sizeof (uint64_t)];
 
@@ -168,6 +176,9 @@ struct NullHelper
  * for correct operation. It only exist to catch and divert program logic bugs instead of
  * causing bad memory access. So, races there are not actually introducing incorrectness
  * in the code. Has ~12kb binary size overhead to have it, also clang build fails with it. */
+#if defined(__CHERI_PURE_CAPABILITY__)
+alignas(void *)
+#endif
 extern HB_INTERNAL
 /*thread_local*/ uint64_t _hb_CrapPool[(HB_NULL_POOL_SIZE + sizeof (uint64_t) - 1) / sizeof (uint64_t)];
 

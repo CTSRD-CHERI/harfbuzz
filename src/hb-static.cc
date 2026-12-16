@@ -44,7 +44,13 @@
 
 #include "hb-ot-name-language-static.hh"
 
+#if defined(__CHERI_PURE_CAPABILITY__)
+alignas(void *)
+#endif
 uint64_t const _hb_NullPool[(HB_NULL_POOL_SIZE + sizeof (uint64_t) - 1) / sizeof (uint64_t)] = {};
+#if defined(__CHERI_PURE_CAPABILITY__)
+alignas(void *)
+#endif
 /*thread_local*/ uint64_t _hb_CrapPool[(HB_NULL_POOL_SIZE + sizeof (uint64_t) - 1) / sizeof (uint64_t)] = {};
 
 DEFINE_NULL_NAMESPACE_BYTES (OT, Index) =  {0xFF,0xFF};
